@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple graph with $n=|V|\\ge 2$, and let $s\\in[0,1)$. On the $n$-qubit space $(\\mathbb C^2)^{\\otimes n}$ define",
+      "id": "interaction-domain",
+      "lean_fragment": "    ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n      ∀ s : ℝ, 0 ≤ s → s < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple graph with $n=|V|\\ge 2$, and let $s\\in[0,1)$. On the $n$-qubit space $(\\mathbb C^2)^{\\otimes n}$ define\n$$\n\\lvert\\phi_s\\rangle=\\lvert 00\\rangle+s\\lvert 11\\rangle,\\qquad\nH_s=-\\sum_{\\{i,j\\}\\in E}(\\lvert\\phi_s\\rangle\\langle\\phi_s\\rvert)_{i,j}.\n$$\nEach summand acts on the two qubits indexed by its edge and as the identity on all other qubits. The vector $\\lvert\\phi_s\\rangle$ is unnormalized. Write $\\lambda_1(H_s)\\le\\lambda_2(H_s)\\le\\cdots\\le\\lambda_{2^n}(H_s)$ for the eigenvalues of the full operator, counted with multiplicity.",
+      "id": "qubit-space-and-state",
+      "lean_fragment": "        let amplitude : Fin 2 → Fin 2 → ℂ := fun a b =>\n          if a = 0 ∧ b = 0 then 1 else if a = 1 ∧ b = 1 then (s : ℂ) else 0\n        let hamiltonian : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ := fun y x =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lvert\\phi_s\\rangle=\\lvert 00\\rangle+s\\lvert 11\\rangle,\\qquad\nH_s=-\\sum_{\\{i,j\\}\\in E}(\\lvert\\phi_s\\rangle\\langle\\phi_s\\rvert)_{i,j}.\n$$\nEach summand acts on the two qubits indexed by its edge and as the identity on all other qubits. The vector $\\lvert\\phi_s\\rangle$ is unnormalized. Write $\\lambda_1(H_s)\\le\\lambda_2(H_s)\\le\\cdots\\le\\lambda_{2^n}(H_s)$ for the eigenvalues of the full operator, counted with multiplicity.",
+      "id": "hamiltonian",
+      "lean_fragment": "        let hamiltonian : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ := fun y x =>\n          -(Finset.univ.sum fun p : Fin n =>\n            Finset.univ.sum fun q : Fin n =>\n              if p < q ∧ G.Adj p q ∧\n                  (∀ k : Fin n, k ≠ p → k ≠ q → y k = x k) then\n                amplitude (y p) (y q) * amplitude (x p) (x q)\n              else 0)\n        ∃ h : hamiltonian.IsHermitian,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each summand acts on the two qubits indexed by its edge and as the identity on all other qubits. The vector $\\lvert\\phi_s\\rangle$ is unnormalized. Write $\\lambda_1(H_s)\\le\\lambda_2(H_s)\\le\\cdots\\le\\lambda_{2^n}(H_s)$ for the eigenvalues of the full operator, counted with multiplicity.",
+      "id": "full-spectrum-gap",
+      "lean_fragment": "        ∃ h : hamiltonian.IsHermitian,\n          let eigenvalues := (Finset.univ.val.map h.eigenvalues).sort (· ≤ ·)\n          let gap := eigenvalues.getD 1 0 - eigenvalues.getD 0 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that the following bound holds for every such $G$ and $s$.\n$$\n\\lambda_2(H_s)-\\lambda_1(H_s)\\ge 1-s^2.\n$$",
+      "id": "universal-lower-bound",
+      "lean_fragment": "          1 - s ^ 2 ≤ gap ∧ (3 ≤ n → isStar → gap = 1 - s ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound is attained for every star graph on $n\\ge 3$ vertices and every $s\\in[0,1)$, as shown in the paper's Lemma Thirteen.",
+      "id": "sharpness-on-stars",
+      "lean_fragment": "          let isStar : Prop :=\n            ∃ center : Fin n, ∀ p q : Fin n,\n              G.Adj p q ↔ p ≠ q ∧ (p = center ∨ q = center)\n          1 - s ^ 2 ≤ gap ∧ (3 ≤ n → isStar → gap = 1 - s ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41c70c282e9e7cf90b35d563a81a4e12ceddef0d",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal bound for the spectrum of the full Hamiltonian and the equality on stars with at least three vertices. The spectrum counts repeated eigenvalues.",
+      "credit": "Benjamin Wong, Sergey Bravyi, David Gosset, and Yinchen Liu posed Conjecture Three. Their Lemma Thirteen states the star equality, and Numerical Study Two gives finite numerical evidence for the general bound.",
+      "motivation": "A sharp lower bound depending only on the deformation parameter would control the smallest gap along an adiabatic path stopped before the endpoint where the parameter reaches one.",
+      "statement": "Prove or disprove that the following bound holds for every such $G$ and $s$.\n$$\n\\lambda_2(H_s)-\\lambda_1(H_s)\\ge 1-s^2.\n$$\nThe bound is attained for every star graph on $n\\ge 3$ vertices and every $s\\in[0,1)$, as shown in the paper's Lemma Thirteen.",
+      "title": "Spectral gap of zero-phase EPR-like Hamiltonians (Wong–Bravyi–Gosset–Liu Conjecture Three)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了全空间哈密顿量谱隙的通用下界，以及至少三个顶点的星图对该下界的取等。本征值按重数计入。",
+      "credit": "Benjamin Wong、Sergey Bravyi、David Gosset 和 Yinchen Liu 提出猜想三。原论文引理十三给出星图取等，数值研究二报告一般下界的有限数值证据。",
+      "motivation": "若这个只依赖形变参数的最优下界成立，就能控制在参数达到一之前停止的绝热路径上的最小谱隙。",
+      "statement": "证明或否证以下断言。对所有满足上述条件的 $G$ 和 $s$，谱隙均满足\n$$\n\\lambda_2(H_s)-\\lambda_1(H_s)\\ge 1-s^2.\n$$\n原论文引理十三给出取等情形。对每个有 $n\\ge 3$ 个顶点的星图及每个 $s\\in[0,1)$，谱隙都等于该下界。",
+      "title": "零相位 EPR 型哈密顿量的谱隙（Wong、Bravyi、Gosset 和 Liu 的猜想三）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013606-E13E-ZeroPhaseEinsteinPodolskyRosenLikeHamiltonianSpectralGap",
+  "review_scope": {
+    "boundary_cases": "Zero is an allowed parameter and one is excluded. The lower bound starts at two vertices and the star equality starts at three.",
+    "correspondence": {
+      "conclusion": "The full-space gap is at least one minus the squared parameter. The gap equals that quantity for any star with at least three vertices.",
+      "correspondence": "Lean numbers the vertices and uses bit strings to represent the tensor-product basis. The Hermitian spectrum is sorted with multiplicity before taking the difference of the lowest two entries.",
+      "definitions": "Equation Sixty-four fixes the unnormalized two-qubit ket and Equation Sixty-three sums its negative outer products, tensored with the identity away from each edge.",
+      "hypotheses": "The variables range over connected finite simple graphs with at least two vertices and real deformation parameters from zero inclusive to one exclusive.",
+      "reviewer": "site-review-iA8jMwtAnLkgXX9qmHPJt8XiJoU-5gVfp7jdCexmjaY",
+      "scope": "The frozen proposition is the zero-phase Conjecture Three. The separately posed phase-shifted extensions on page twenty-six quantify independently over edge phases.",
+      "source_statement": "Conjecture Three on page twenty-four of the first preprint fixes a lower bound for the gap between the two lowest eigenvalues and states equality on stars."
+    },
+    "dependencies": "The target imports Mathlib for graphs, matrices, complex arithmetic and the finite spectrum. The source definitions and the stated spectral convention determine the meaning of the target.",
+    "domains": "Natural vertex counts, simple graphs on a finite labeled set, real deformation parameters and matrices over the complex numbers implement the source domains.",
+    "nonvacuity": "The single edge and the three-vertex path satisfy the graph premises. Each allowed graph has at least four basis states and the constructed real symmetric matrix has a Hermitian witness.",
+    "preparer": "site-publication-41c70c282e9e7cf90b35d563a81a4e12ceddef0d",
+    "reviewer": "site-review-iA8jMwtAnLkgXX9qmHPJt8XiJoU-5gVfp7jdCexmjaY",
+    "source_sha256": "dba135a3ed52847938db361e1789642b62b7e1071c028d1fd0956194c601dbbd",
+    "target_digest": "68b8cad1250b9c893828433c161f584364bc886592cf6828eb954be29ad8945f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Wong",
+      "Sergey Bravyi",
+      "David Gosset",
+      "Yinchen Liu"
+    ],
+    "locator": "Section Five point Five, page twenty-four, Conjecture Three.",
+    "path": "README.md",
+    "prior_credit": "The four authors state the conjecture and give the star graph equality in Lemma Thirteen on pages twenty-three and twenty-four. Numerical Study Two reports finite numerical evidence for the general bound.",
+    "revision": "41c70c282e9e7cf90b35d563a81a4e12ceddef0d",
+    "sha256": "dba135a3ed52847938db361e1789642b62b7e1071c028d1fd0956194c601dbbd"
+  },
+  "source_digest": "dba135a3ed52847938db361e1789642b62b7e1071c028d1fd0956194c601dbbd",
+  "sources": {
+    "README.md": {
+      "sha256": "dba135a3ed52847938db361e1789642b62b7e1071c028d1fd0956194c601dbbd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n      ∀ s : ℝ, 0 ≤ s → s < 1 →\n        let amplitude : Fin 2 → Fin 2 → ℂ := fun a b =>\n          if a = 0 ∧ b = 0 then 1 else if a = 1 ∧ b = 1 then (s : ℂ) else 0\n        let hamiltonian : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ := fun y x =>\n          -(Finset.univ.sum fun p : Fin n =>\n            Finset.univ.sum fun q : Fin n =>\n              if p < q ∧ G.Adj p q ∧\n                  (∀ k : Fin n, k ≠ p → k ≠ q → y k = x k) then\n                amplitude (y p) (y q) * amplitude (x p) (x q)\n              else 0)\n        ∃ h : hamiltonian.IsHermitian,\n          let eigenvalues := (Finset.univ.val.map h.eigenvalues).sort (· ≤ ·)\n          let gap := eigenvalues.getD 1 0 - eigenvalues.getD 0 0\n          let isStar : Prop :=\n            ∃ center : Fin n, ∀ p q : Fin n,\n              G.Adj p q ↔ p ≠ q ∧ (p = center ∨ q = center)\n          1 - s ^ 2 ≤ gap ∧ (3 ≤ n → isStar → gap = 1 - s ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "68b8cad1250b9c893828433c161f584364bc886592cf6828eb954be29ad8945f"
+  },
+  "target_id": "proposition"
+}
