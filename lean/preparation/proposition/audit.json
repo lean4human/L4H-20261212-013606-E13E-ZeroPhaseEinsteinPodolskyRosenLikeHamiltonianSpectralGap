@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint zero and the two-vertex graph are permitted. The upper endpoint one is excluded from the conjecture.",
+      "clause": "interaction-domain",
+      "conclusion": "These premises apply to the full spectral conclusion, including the conditional equality for stars.",
+      "definitions": "Fin n labels the n vertices, and SimpleGraph supplies symmetric, loopless adjacency for the interaction graph.",
+      "dependencies": "Relabeling the vertex set transports the basis and the matrix by a permutation. Mathlib supplies the graph and real-number types.",
+      "hypotheses": "The implications require at least two vertices, connectivity, and a parameter at least zero and strictly below one.",
+      "nonvacuity": "The single edge on two vertices is an admissible connected graph, and the admissible parameter interval contains zero and one half.",
+      "quantifiers": "The target ranges over every natural vertex count, every simple graph on that finite vertex set, and every real deformation parameter.",
+      "scope_and_credit": "The graph convention comes from the opening of Section Five. The four authors specify the exact parameter range in Conjecture Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero only the two-zero amplitude remains. At two vertices the basis already has four elements.",
+      "clause": "qubit-space-and-state",
+      "conclusion": "The two amplitudes give the unnormalized ket specified in Equation Sixty-four, and the matrix indices encode the full tensor space.",
+      "definitions": "The amplitude definition gives one at the two-zero pair, the real parameter at the two-one pair, and zero at the two mixed pairs.",
+      "dependencies": "The function space of bit strings and the real-to-complex coercion are supplied by Mathlib. No parity restriction is used.",
+      "hypotheses": "The local state uses a real parameter shared by all edges. The complex matrix acts on the entire computational basis.",
+      "nonvacuity": "The all-zero and all-one bit strings belong to the basis, and the coefficient at the two-zero pair keeps the ket nonzero.",
+      "quantifiers": "For each admissible graph and parameter, every computational basis element chooses one of two labels at each vertex.",
+      "scope_and_credit": "The four authors define the ket in Equation Sixty-four. This clause records that definition for their zero-phase model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each undirected edge is counted once. For two vertices the agreement condition away from the edge is empty and the unique term is the full operator.",
+      "clause": "hamiltonian",
+      "conclusion": "The outer minus sign gives the Hamiltonian of Equation Sixty-three. Real entries are symmetric under interchange of row and column, so the matrix is Hermitian.",
+      "definitions": "The product of the two real-valued amplitudes is the entry of the local ket-bra outer product. Tests on the other sites insert the identity there.",
+      "dependencies": "Mathlib supplies the matrix, finite sum and Hermitian predicate. The zero-phase real amplitudes are fixed within the target itself.",
+      "hypotheses": "An entry contributes only for adjacent vertices in increasing order and for strings agreeing away from those two vertices.",
+      "nonvacuity": "The single-edge graph contributes a nonzero entry at the all-zero pair of strings. Hermiticity follows uniformly from the real products and the symmetric agreement test.",
+      "quantifiers": "For each pair of row and column bit strings, the double sum considers each ordered pair of vertices and selects the increasing orientation of each edge.",
+      "scope_and_credit": "The negative sign, lack of normalization and identity on unselected qubits come from the authors’ Equation Sixty-three and its accompanying definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At least four eigenvalue entries exist because there are at least two qubits. The default zero in the list access is therefore never used.",
+      "clause": "full-spectrum-gap",
+      "conclusion": "Zero-based indices one and zero are the paper’s second and first eigenvalues. Their difference is the full-space gap used by Conjecture Three.",
+      "definitions": "The multiset retains repetitions, sorting puts the real eigenvalues in increasing order, and the difference subtracts the first from the second.",
+      "dependencies": "Mathlib supplies the Hermitian eigenvalue enumeration and multiset sorting. The parity identity in Equation Seventy-one is unnecessary for this definition.",
+      "hypotheses": "The continuous parameters and graph restrictions are exactly those for the matrix already defined. Real eigenvalues come from its Hermitian structure.",
+      "nonvacuity": "Each computational basis index contributes one eigenvalue entry, including repeated eigenvalues, so both required positions are occupied for every admissible matrix.",
+      "quantifiers": "For each instance the Hermitian witness describes the single matrix fixed by the preceding definition. Eigenvalues are collected over its entire finite index type.",
+      "scope_and_credit": "The authors define the full spectral gap before Equation Seventy-one. The odd-weight spectral minimum belongs to the separate Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold is one at parameter zero and positive throughout the allowed interval. Size two is included under the same inequality.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The inequality is inclusive and oriented with the lower bound on the left in Lean, which is equivalent to the greater-than-or-equal sign in the display.",
+      "definitions": "The gap compares the two smallest full-space eigenvalues with multiplicity, and the bound subtracts the parameter squared from one.",
+      "dependencies": "The clause uses the earlier finite Hermitian spectrum and the ordinary real order. It makes no use of the conjecture about odd-weight eigenvalues.",
+      "hypotheses": "The only mathematical restrictions on the input are the stated size, connectivity and half-open real parameter interval.",
+      "nonvacuity": "There are admissible connected graphs with two vertices and admissible positive parameters, so the universal assertion has instances across its domain.",
+      "quantifiers": "The first conjunct is asserted for every admissible vertex count, connected simple graph and deformation parameter.",
+      "scope_and_credit": "Benjamin Wong, Sergey Bravyi, David Gosset and Yinchen Liu pose this general inequality in Conjecture Three. Numerical Study Two supplies finite numerical evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A star on three vertices is included. The equality implication imposes no additional requirement on a two-vertex graph.",
+      "clause": "sharpness-on-stars",
+      "conclusion": "The equality uses the same full spectral gap and the same lower-bound expression as the universal inequality.",
+      "definitions": "The adjacency equivalence makes the center adjacent to every other vertex and rules out all edges between leaves and all loops.",
+      "dependencies": "The statement relies on the same earlier gap definition. The source attribution for this conclusion is Lemma Thirteen, with its range restated in Conjecture Three.",
+      "hypotheses": "The connected-graph and parameter premises still apply. Sharpness adds the star condition and the lower size threshold of three.",
+      "nonvacuity": "The path on three vertices is a star with its middle vertex as center. It supplies a sharpness instance for each allowed parameter.",
+      "quantifiers": "The equality is asserted for every admissible graph and parameter whenever the vertex count is at least three and the graph has a star center.",
+      "scope_and_credit": "The four authors state the star equality in Lemma Thirteen and include it in Conjecture Three. The general lower bound remains the open part of the proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aebc9e480ce9aaf7172bc71b2dabed04517289145cc32168ee130db877d5319c",
+  "repository": "lean4human/L4H-20261212-013606-E13E-ZeroPhaseEinsteinPodolskyRosenLikeHamiltonianSpectralGap",
+  "reviewer_operation": "site-review-iA8jMwtAnLkgXX9qmHPJt8XiJoU-5gVfp7jdCexmjaY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of Section Five, Equations Sixty-three and Sixty-four, and the gap convention on pages twenty-two and twenty-three determine the entire operator and spectral quantity. All three opening restrictions in Conjecture Three are present in the target, together with the universal inequality and the final star equality. The zero-phase identification agrees with the phase specialization stated after Equation Seventy-seven. Lemma Thirteen supplies the star case and the general inequality is posed as the conjectural assertion.",
+  "source_digest": "dba135a3ed52847938db361e1789642b62b7e1071c028d1fd0956194c601dbbd",
+  "target_id": "proposition"
+}
